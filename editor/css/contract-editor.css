@@ -3698,6 +3698,7 @@ button, input, select {
   }
   .mode-viewer .toast {
     bottom: 64px;
+    white-space: nowrap;
   }
 }
 
@@ -4373,6 +4374,9 @@ button, input, select {
   .mode-sign .bottom-footer .btn-footer {
     height: 38px;
   }
+  .mode-sign .toast {
+    white-space: nowrap;
+  }
 }
 
 @media (max-width: 380px) and (orientation: portrait) {
@@ -4927,6 +4931,7 @@ button, input, select {
   }
   .mode-terms .toast {
     bottom: 74px;
+    white-space: nowrap;
   }
 }
 
