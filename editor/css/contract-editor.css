@@ -109,6 +109,7 @@ button, input, select {
   flex-shrink: 0;
   background-color: var(--c-primary);
   /* background: linear-gradient(to right, var(--c-primary) 30%, #00205b 100%); */
+  /* background: linear-gradient(to right, var(--c-primary) 30%, #6e01ff 100%); */
   color: #FFFFFF;
   display: flex;
   align-items: center;
