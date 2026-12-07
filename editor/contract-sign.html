@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>서명</title>
+  <link rel="stylesheet" type="text/css" href="./css/contract-editor.css">
+  <script src="./js/contract-editor.js"></script>
+</head>
+<body class="mode-sign">
+  <div class="app-container">
+    <!-- 1. Top Header -->
+    <header class="top-header">
+      <h1 class="top-header__title">서명</h1>
+      <div class="top-header__actions">
+        <div class="theme-segment" role="group" aria-label="화면 테마 선택" style="display: none;">
+          <button type="button" class="theme-segment__btn theme-segment__btn--light is-active" id="btnThemeLight" aria-pressed="true" title="라이트 모드">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <line x1="12" y1="2" x2="12" y2="4"></line>
+              <line x1="12" y1="20" x2="12" y2="22"></line>
+              <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line>
+              <line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line>
+              <line x1="2" y1="12" x2="4" y2="12"></line>
+              <line x1="20" y1="12" x2="22" y2="12"></line>
+              <line x1="6.34" y1="17.66" x2="4.93" y2="19.07"></line>
+              <line x1="19.07" y1="4.93" x2="17.66" y2="6.34"></line>
+            </svg>
+            <span>라이트</span>
+          </button>
+          <button type="button" class="theme-segment__btn theme-segment__btn--dark" id="btnThemeDark" aria-pressed="false" title="다크 모드">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <span>다크</span>
+          </button>
+        </div>
+        <button type="button" class="top-header__close" id="btnHeaderClose" aria-label="닫기">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 2. Sub Toolbar -->
+    <div class="sub-toolbar" id="subToolbar">
+      <div class="toolbar-group toolbar-group--left">
+        <div class="btn-panel-toggle-wrap" style="display:inline-flex;align-items:center;gap:6px;">
+          <button type="button" class="tb-btn" id="btnPanelToggle" aria-label="페이지 목록 보기" aria-pressed="false">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+              <line x1="9" y1="3" x2="9" y2="21"></line>
+            </svg>
+          </button>
+          <span class="toolbar-divider"></span>
+        </div>
+
+        <div class="zoom-group">
+          <button type="button" class="tb-btn" id="btnZoomOut" title="축소" aria-label="축소">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </button>
+
+          <div class="zoom-select-wrap">
+            <select class="zoom-select" id="zoomSelect" aria-label="화면 배율">
+              <option value="fit" selected>화면 맞춤</option>
+              <option value="fit-height">높이맞춤</option>
+              <option value="fit-width">폭맞춤</option>
+              <option value="0.5">50%</option>
+              <option value="0.75">75%</option>
+              <option value="1">100%</option>
+              <option value="1.25">125%</option>
+              <option value="1.5">150%</option>
+              <option value="2">200%</option>
+              <option value="3">300%</option>
+            </select>
+            <span class="zoom-select-arrow" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </div>
+
+          <button type="button" class="tb-btn" id="btnZoomIn" title="확대" aria-label="확대">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Pagination -->
+      <div class="toolbar-group toolbar-group--pagination">
+        <div class="pagination-box">
+          <button type="button" class="pagination-btn" id="btnPrevPage" aria-label="이전 페이지" disabled>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <span class="pagination-text" id="pageIndicator">1/4</span>
+          <button type="button" class="pagination-btn" id="btnNextPage" aria-label="다음 페이지">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Landscape Inline Sign Action -->
+      <div class="toolbar-sign-inline">
+        <button type="button" class="sign-status-btn" data-jump-required>
+          <span>필수 항목</span>
+          <span class="sign-status-count" data-remaining-count>2</span>
+          <span>개 남음</span>
+        </button>
+        <button type="button" class="btn-footer btn-confirm" data-submit-sign>서명 완료</button>
+      </div>
+    </div>
+
+    <!-- 3. Main Workspace -->
+    <main class="workspace" id="workspace">
+      <!-- Collapsible Page List Sidebar (PC / Tablet) -->
+      <aside class="page-list-sidebar is-collapsed" id="pageListSidebar" aria-label="페이지 목록">
+        <div class="page-list-header">
+          <span class="page-list-header__title">총 <strong id="totalPageCount">4</strong> 페이지</span>
+          <button type="button" class="page-list-header__close" id="btnClosePageList" aria-label="페이지 목록 닫기">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="page-list-scroll" id="pageListScroll"></div>
+      </aside>
+
+      <div class="workspace-main" id="workspaceMain">
+        <div class="canvas-scroll" id="canvasScroll">
+          <div class="pages-stack" id="pagesStack"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- 4. Bottom Action Bar (PC / Tablet / Mobile Portrait) -->
+    <footer class="bottom-footer" id="bottomFooter">
+      <button type="button" class="sign-status-btn" data-jump-required>
+        <span>필수 항목</span>
+        <span class="sign-status-count" data-remaining-count>2</span>
+        <span>개 남음</span>
+      </button>
+      <button type="button" class="btn-footer btn-confirm" data-submit-sign>서명 완료</button>
+    </footer>
+  </div>
+
+  <!-- Signature & Stamp Input Modal -->
+  <div class="sign-modal-backdrop" id="signModal" role="dialog" aria-modal="true" aria-labelledby="signModalTitle">
+    <div class="sign-modal">
+      <div class="sign-modal__header">
+        <h2 class="sign-modal__title" id="signModalTitle">서명 · 도장 입력</h2>
+        <button type="button" class="sign-modal__close" id="btnCloseSignModal" aria-label="닫기">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- signType === 'choice' 일 때만 표시 (서명 + 도장 2개 탭) -->
+      <div class="sign-modal__tabs" id="signModalTabs" role="tablist">
+        <button type="button" class="sign-tab-btn is-active" data-sign-tab="draw" role="tab" aria-selected="true">직접 서명</button>
+        <button type="button" class="sign-tab-btn" data-sign-tab="stamp" role="tab" aria-selected="false">도장</button>
+      </div>
+
+      <div class="sign-modal__body">
+        <!-- Pane 1: 직접 서명 -->
+        <div class="sign-tab-pane is-active" data-sign-pane="draw">
+          <div class="sign-pad-wrap">
+            <canvas class="sign-pad-canvas" id="signPadCanvas"></canvas>
+            <div class="sign-pad-placeholder" id="signPadPlaceholder">여기에 서명을 그려 주세요</div>
+          </div>
+          <div class="sign-pad-actions">
+            <button type="button" class="sign-clear-btn" id="btnClearSignPad">다시 그리기</button>
+          </div>
+        </div>
+
+        <!-- Pane 2: 도장 (사진 촬영 / 사진첩에서 불러오기) -->
+        <div class="sign-tab-pane" data-sign-pane="stamp">
+          <div class="stamp-upload-box" id="stampUploadBox">
+            <div class="stamp-empty-state">
+              <div class="stamp-upload-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2.5"></rect>
+                  <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                  <polyline points="21 15 16 10 5 21"></polyline>
+                </svg>
+              </div>
+              <p class="stamp-guide-text">
+                도장 이미지를 <span class="stamp-guide-mobile-only">촬영하거나 </span>사진첩에서 불러와 주세요.
+                <span class="stamp-guide-sub">배경이 밝고 선명한 도장 이미지를 권장합니다.</span>
+              </p>
+            </div>
+            <img class="stamp-preview-img" id="stampPreviewImg" alt="선택한 도장 이미지 미리보기" />
+          </div>
+
+          <input type="file" id="stampCameraInput" accept="image/*" capture="environment" hidden />
+          <input type="file" id="stampGalleryInput" accept="image/*" hidden />
+
+          <div class="stamp-upload-actions">
+            <button type="button" class="stamp-action-btn stamp-action-btn--camera" id="btnStampCamera">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                <circle cx="12" cy="13" r="4"></circle>
+              </svg>
+              <span>사진 촬영</span>
+            </button>
+            <button type="button" class="stamp-action-btn" id="btnStampGallery">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+              <span>사진첩에서 불러오기</span>
+            </button>
+          </div>
+
+          <div class="stamp-remove-row" id="stampRemoveRow">
+            <button type="button" class="sign-clear-btn" id="btnClearStampImg">이미지 삭제</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sign-modal__footer">
+        <button type="button" class="btn-footer btn-cancel" id="btnCancelSignModal">취소</button>
+        <button type="button" class="btn-footer btn-confirm" id="btnApplySignModal">적용</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top-Level Hover Tooltip -->
+  <div class="toolbar-tooltip-portal" id="toolbarTooltipPortal" role="tooltip"></div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span id="toastMessage"></span>
+  </div>
+
+</body>
+</html>
