@@ -201,6 +201,31 @@ $(function () {
     funcShow($(this).closest('.func-cont'), $(this).parent().index());
   });
 
+  /* 모바일 푸터 메뉴 : 제목만 보이고 누르면 펼쳐짐 (블로그처럼 바로 이동하는 제목은 제외) */
+  var $foot = $('.footer-menu dl').filter(function () { return $(this).children('dd').length; });
+  var footMq = window.matchMedia('(max-width: 767px)');
+  $foot.each(function () {
+    $(this).children('dd').wrapAll('<div class="foot-list"></div>');
+    $(this).children('dt').wrapInner('<button type="button"></button>');
+  });
+  function footMode() {
+    $foot.removeClass('on').children('.foot-list').removeAttr('style');
+    if (footMq.matches) $foot.find('dt button').attr('aria-expanded', false).removeAttr('tabindex');
+    else $foot.find('dt button').removeAttr('aria-expanded').attr('tabindex', -1);
+  }
+  footMode();
+  if (footMq.addEventListener) footMq.addEventListener('change', footMode);
+  $foot.find('dt button').on('click', function () {
+    if (!footMq.matches) return;
+    var $dl = $(this).closest('dl'), open = !$dl.hasClass('on'), t = noMotion ? 0 : 250;
+    var $close = $foot.filter('.on');
+    $close.removeClass('on').children('.foot-list').stop(true, true).slideUp(t).end().find('dt button').attr('aria-expanded', false);
+    if (open) {
+      $dl.addClass('on').children('.foot-list').stop(true, true).slideDown(t);
+      $(this).attr('aria-expanded', true);
+    }
+  });
+
   /* 접고 펼치기 */
   $('.acc-q').on('click', function () {
     var li = $(this).parent(), open = !li.hasClass('on');

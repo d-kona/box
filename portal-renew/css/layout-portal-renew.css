@@ -499,7 +499,7 @@ a:hover .link-more {color: var(--blue);}
 @media (max-width: 767px) {
   .main-visual {height: 700px; background-position: 45% center;}
   .main-visual .visual-video {object-position: 45% center;} /* 사진과 같은 위치 */
-  .main-visual .txt-area {bottom: 40px;}
+  .main-visual .txt-area {right: 20px; bottom: 40px;}
   .main-visual .top-t {font-size: 18px;}
   .main-visual h1 {font-size: 40px; line-height: 52px;}
   .main-visual .txt-btm p {font-size: 17px; line-height: 27px;}
