@@ -32,11 +32,11 @@ $(function () {
     $(this).parent().toggleClass('open').siblings().removeClass('open');
   });
 
-  /* 메인 상단 배경 영상 : 모바일·동작 줄이기·데이터 절약 설정에서는 사진만 표시 */
+  /* 메인 상단 배경 영상 : PC·모바일 모두 재생, 동작 줄이기·데이터 절약 설정에서는 사진만 표시 */
   $('.visual-video').each(function () {
     var video = this, $sec = $(video).closest('.main-visual');
     var saveData = navigator.connection && navigator.connection.saveData;
-    if (noMotion || saveData || !window.matchMedia('(min-width: 768px)').matches) return;
+    if (noMotion || saveData) return;
     video.muted = true;
     $(video).one('playing', function () { $sec.addClass('play'); });
     video.src = $(video).data('src');

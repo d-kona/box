@@ -23,12 +23,8 @@
 
 /* ---------- 1. 메인 ---------- */
 /* 상단 비주얼 */
-.main-visual {position: relative; isolation: isolate; height: 840px; color: #fff; background: #2A3442 url(../images/main-visual.jpg) center/cover no-repeat;}
-.main-visual {background-image: image-set(url(../images/main-visual.webp) type("image/webp"), url(../images/main-visual.jpg) type("image/jpeg"));} /* WebP 미지원 브라우저는 위의 jpg 사용 */
-@media (min-width: 768px) { /* 영상 첫 장면과 같은 구도 */
-  .main-visual {background-image: url(../images/main-visual-pc.jpg);}
-  .main-visual {background-image: image-set(url(../images/main-visual-pc.webp) type("image/webp"), url(../images/main-visual-pc.jpg) type("image/jpeg"));}
-}
+.main-visual {position: relative; isolation: isolate; height: 840px; color: #fff; background: #2A3442 url(../images/main-visual-pc.jpg) center/cover no-repeat;}
+.main-visual {background-image: image-set(url(../images/main-visual-pc.webp) type("image/webp"), url(../images/main-visual-pc.jpg) type("image/jpeg"));} /* 영상 첫 장면과 같은 사진. WebP 미지원 브라우저는 위의 jpg 사용 */
 .main-visual::before {content: ''; z-index: 1; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,4,16,.08) 0%, rgba(0,4,16,.16) 40%, rgba(0,4,16,.5) 63%, rgba(0,4,16,.66) 76%, rgba(0,4,16,.84) 100%);}
 .main-visual .content-area-in {position: relative; z-index: 2; height: 100%;}
 .main-visual .visual-video {position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s ease;}
@@ -501,7 +497,8 @@ a:hover .link-more {color: var(--blue);}
   .svc-price-banner .box {padding: 40px;}
 }
 @media (max-width: 767px) {
-  .main-visual {height: 700px; background-position: 40% center;}
+  .main-visual {height: 700px; background-position: 45% center;}
+  .main-visual .visual-video {object-position: 45% center;} /* 사진과 같은 위치 */
   .main-visual .txt-area {bottom: 40px;}
   .main-visual .top-t {font-size: 18px;}
   .main-visual h1 {font-size: 40px; line-height: 52px;}
@@ -585,7 +582,7 @@ a:hover .link-more {color: var(--blue);}
   .func-list li {display: none;}
   .func-list li.on {display: block; border-top: 0; animation: tabFade .35s ease;}
   .func-list .on button {padding: 0 24px 10px; font-size: 24px; line-height: 34px; pointer-events: none;}
-  .func-list .on p {padding: 0 24px;}
+  .func-list .on p {padding: 0 24px 24px;}
   .func-list .on .func-m-img {margin: 0; border-radius: 0;}
 }
 @media (max-width: 767px) {
@@ -616,4 +613,198 @@ a:hover .link-more {color: var(--blue);}
   .other-list .arrow-48 {right: 24px; bottom: 24px;}
   .svc-faq {padding-bottom: 40px;}
   .svc-price-banner {padding-bottom: 64px;}
+}
+
+/* -- 메인 모바일 카드 크기 : 한 화면에 카드가 2개 이상 보이도록 -- */
+@media (max-width: 767px) {
+  .main-service .content-tit, .main-blog .content-tit, .main-customer .content-tit, .main-partner .content-tit {font-size: 28px; line-height: 40px;}
+  .main-service, .main-blog, .main-customer, .main-partner {padding: 64px 0;}
+
+  /* 서비스 */
+  .main-service .tab-btn {margin-top: 24px;}
+  .main-service .tab-cont {margin-top: 24px;}
+  .main-service .panel-light {border-radius: 24px;}
+  .main-service .panel-txt {padding: 28px 22px 4px;}
+  .main-service .panel-txt h3, .svc-step .on button {font-size: 22px; line-height: 32px;}
+  .main-service .panel-txt p {margin: 8px 0 16px; font-size: 16px; line-height: 25px;}
+  .svc-step button {font-size: 17px; line-height: 26px;}
+  .svc-step li, .svc-step li.on {padding-bottom: 14px;}
+  .svc-step li.on {padding-bottom: 22px;}
+  .svc-step li + li {padding-top: 14px;}
+  .svc-phone img:not(.pc) {justify-self: center; width: 310px;}
+  .svc-ready {min-height: 220px; font-size: 20px; line-height: 30px;}
+
+  .main-service .card-list {gap: 28px; margin-top: 20px;}
+  .main-service .card-img {height: 200px; border-radius: 24px;}
+  .main-service .card-list h3 {margin-top: 14px; font-size: 19px; line-height: 28px;}
+  .main-service .card-list h3 + p {margin-top: 2px; font-size: 15px; line-height: 23px;}
+  .main-service .card-list h3 + p br {display: none;}
+  .main-service .card-img .arrow-48 {right: 16px; bottom: 16px; width: 36px; height: 36px; background-size: 36px;}
+  .main-service .btn-area {margin-top: 32px;}
+  .svc-budget svg {top: 32px; width: 136px; margin-left: -68px;}
+  .svc-budget p {top: 72px; font-size: 13px; line-height: 20px;}
+  .svc-budget p strong {margin-top: -2px; font-size: 30px; line-height: 38px;}
+  .svc-approval::before {top: 20px; width: 200px; height: 80px; margin-left: -100px; border-radius: 18px;}
+  .approval-box {left: 50%; top: 34px; width: 240px; height: 134px; margin-left: -120px; padding: 16px 18px; border-radius: 20px;}
+  .approval-box .who {gap: 10px; height: 40px; font-size: 12px; line-height: 17px;}
+  .approval-box .who > span:first-child {width: 38px; height: 38px; font-size: 15px; line-height: 38px;}
+  .approval-box .who strong {font-size: 16px; line-height: 23px;}
+  .approval-box .btns {gap: 8px; margin-top: 22px;}
+  .approval-box .btns span {height: 40px; border-radius: 20px; font-size: 14px; line-height: 40px;}
+  .svc-report {padding: 20px 24px;}
+  .svc-report p {font-size: 13px; line-height: 20px;}
+  .svc-report p strong {font-size: 26px; line-height: 34px;}
+  .svc-report ul {left: 24px; bottom: 18px; gap: 12px;}
+  .svc-report li {width: 30px; font-size: 12px; line-height: 18px;}
+  .svc-report li i {zoom: .6;}
+
+  /* 블로그 : 왼쪽 이미지 + 오른쪽 글 */
+  .blog-list {grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 28px;}
+  .blog-list a {display: flex; align-items: center; gap: 16px; padding: 12px; border-radius: 24px;}
+  .blog-list .img {flex: 0 0 104px; align-items: center; height: 104px; padding: 0; border-radius: 16px;}
+  .blog-list .img img {width: 72px;}
+  .blog-list .cont {flex: 1; min-width: 0;}
+  .blog-list h3 {margin: 0; font-size: 17px; line-height: 25px;}
+  .blog-list .tag {overflow: hidden; margin: 6px 0 0; font-size: 13px; line-height: 20px; white-space: nowrap; text-overflow: ellipsis;}
+  .blog-list h3 br, .blog-list .tag br {display: none;}
+
+  /* 고객 활용사례 : 2열 */
+  .main-customer .logo-flow {margin-top: 32px;}
+  .logo-flow li {margin-right: 40px;}
+  .logo-flow img {width: 120px; height: 42px;}
+  .story-list {grid-template-columns: 1fr 1fr; gap: 32px 12px; margin-top: 32px;}
+  .story-list .photo {height: auto; aspect-ratio: 1 / 1; border-radius: 20px;}
+  .story-list .logo {width: 112px; height: 37px; margin: 12px 0 4px -6px;}
+  .story-list li:nth-child(2) .logo {margin-left: -24px;}
+  .story-list li:nth-child(3) .logo {margin-left: -10px;}
+  .story-list li:nth-child(4) .logo {margin-left: -9px;}
+  .story-list .txt {margin: 0 2px; font-size: 16px; line-height: 24px; word-break: keep-all;}
+  .story-list .txt br {display: none;}
+  .link-more {margin: 10px 2px 0; font-size: 14px; line-height: 22px;}
+
+  /* 파트너 */
+  .partner-flow {margin-top: 0; padding-top: 28px;}
+  .partner-flow li {width: 228px; margin-right: 12px;}
+  .partner-flow a {height: 148px; padding-top: 24px; border-radius: 24px;}
+  .partner-flow img {width: 112px; height: 40px; margin-bottom: 8px;}
+  .partner-flow img[src*="bizground"] {width: 97px;}
+  .partner-flow strong {font-size: 16px; line-height: 24px;}
+  .partner-flow p {font-size: 13px; line-height: 20px;}
+}
+
+/* -- 이용요금 모바일 카드 크기 -- */
+@media (max-width: 767px) {
+  .price-main {padding-bottom: 64px;}
+  .price-option, .price-type {padding: 64px 0;}
+
+  /* 기본 요금 */
+  .price-banner {margin-top: 28px; padding: 18px 20px;}
+  .price-banner strong {font-size: 17px; line-height: 26px;}
+  .price-base {gap: 24px; min-height: 0; margin-top: 12px; padding: 24px 20px 20px; border-radius: 24px;}
+  .price-info {width: 100%;}
+  .price-info .tit {gap: 10px; padding-top: 0;}
+  .price-info h2 {font-size: 24px; line-height: 34px;}
+  .price-info .tit span {height: 30px; padding: 0 12px; font-size: 13px; line-height: 30px;}
+  .price-info .txt {margin-top: 4px; font-size: 15px; line-height: 24px;}
+  .price-info .price {height: 48px; margin-top: 14px; font-size: 17px; line-height: 48px;}
+  .price-info .price strong {margin-right: 6px; font-size: 38px;}
+  .price-info dl {margin-top: 14px; padding-top: 16px;}
+  .price-info dt {font-size: 14px; line-height: 22px;}
+  .price-info dd {margin-top: 0; font-size: 17px; line-height: 26px;}
+  .price-info .btn-area {gap: 8px; margin-top: 20px;}
+  .price-info .btn-md {flex: 1; height: 48px; padding: 0 12px; font-size: 16px;}
+  .price-calc {flex: none; padding: 20px; border-radius: 20px;}
+  .price-calc h3 {font-size: 19px; line-height: 28px;}
+  .price-calc > p {margin-top: 2px; font-size: 14px; line-height: 22px;}
+  .price-calc ul {margin-top: 10px;}
+  .price-calc li {height: 52px; font-size: 16px;}
+  .price-calc li span {font-size: 15px; line-height: 22px;}
+  .price-calc li em {font-size: 13px; line-height: 18px;}
+  .price-calc .sum {margin-top: 10px; padding-top: 12px; font-size: 16px;}
+  .price-calc .sum strong {font-size: 26px; line-height: 36px;}
+  .price-notice {margin-top: 12px; font-size: 13px; line-height: 20px;}
+
+  /* 추가 요금 : 낮은 가로형 */
+  .price-add-tit {margin: 32px 0 14px; font-size: 22px; line-height: 32px;}
+  .price-add {gap: 10px;}
+  .price-add li {height: auto; padding: 18px 84px 18px 20px; border-radius: 20px; font-size: 14px; line-height: 22px;}
+  .price-add h4 {font-size: 15px; line-height: 22px;}
+  .price-add .ico {right: 20px; top: 50%; width: 44px; margin-top: -22px;}
+  .price-add .num {height: 36px; margin: 2px 0 0; font-size: 16px; line-height: 36px;}
+  .price-add .num strong {margin-right: 4px; font-size: 26px;}
+  .price-free {gap: 10px; margin-top: 10px;}
+  .price-free li {gap: 14px; min-height: 0; padding: 16px 20px; border-radius: 20px; font-size: 14px; line-height: 22px;}
+  .price-free .ico-check.lg {width: 36px; height: 36px; background-size: 18px;}
+  .price-free strong {margin-bottom: 0; font-size: 16px; line-height: 24px;}
+
+  /* 부가서비스 : 왼쪽 이미지 + 오른쪽 글, 아래 요금 */
+  .option-list {gap: 12px; margin-top: 24px;}
+  .option-list > li {display: grid; grid-template-columns: 88px minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 14px; padding: 16px; border-radius: 24px;}
+  .option-list .img {grid-row: 1 / 3; align-items: center; align-self: start; height: 88px; padding: 0; border-radius: 16px;}
+  .option-list .img img {width: 64px;}
+  .option-list h3 {height: auto; margin: 0; font-size: 20px; line-height: 28px;}
+  .option-list h3 em {margin-left: 6px; font-size: 13px;}
+  .option-list .txt {margin: 2px 0 0; font-size: 14px; line-height: 22px;}
+  .option-list .txt br {display: none;}
+  .option-price {grid-column: 1 / 3; gap: 8px; margin: 14px 0 0;}
+  .option-price li {padding: 12px 14px; border-radius: 16px; font-size: 13px; line-height: 20px;}
+  .option-price em {font-size: 13px; line-height: 20px;}
+  .option-price p {height: 32px; margin: 0; font-size: 14px; line-height: 32px;}
+  .option-price p strong {margin-right: 3px; font-size: 21px;}
+
+  /* 도입 방식 : 2열 */
+  .type-list {grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 24px;}
+  .type-list li > * {height: 172px; padding: 18px 16px; border-radius: 20px; font-size: 14px; line-height: 21px;}
+  .type-list h3 {margin-bottom: 4px; font-size: 19px; line-height: 28px;}
+  .type-list p {word-break: keep-all;}
+  .type-list p br {display: none;}
+  .type-list .btm {left: 16px; bottom: 22px; font-size: 14px; line-height: 20px;}
+  .type-list .on .btm {bottom: 16px; height: 30px; padding: 0 11px; font-size: 12px; line-height: 30px; white-space: nowrap;}
+  .type-list .arrow-48 {right: 14px; bottom: 14px; width: 36px; height: 36px; background-size: 26px;}
+}
+
+/* -- 서비스 소개 모바일 카드 크기 -- */
+@media (max-width: 767px) {
+  /* 주요기능 : 글과 이미지 사이 20 (이미지 위쪽 투명 여백은 HTML 의 margin-top 으로 상쇄) */
+  .svc-func .func-list {padding-top: 24px; border-radius: 24px;}
+  .func-list .on button {padding: 0 20px 6px; font-size: 20px; line-height: 30px;}
+  .func-list .on p {min-height: 0; padding: 0 20px 20px; font-size: 15px; line-height: 24px;}
+
+  .law-sum {padding: 20px 22px; font-size: 16px; line-height: 26px; border-radius: 20px;}
+
+  .svc-review .content-area-in {gap: 20px;}
+  .svc-review .logo {width: 128px; height: 80px; border-radius: 20px;}
+  .svc-review .logo img {width: 88px;}
+  .svc-review blockquote {padding-bottom: 20px; font-size: 16px; line-height: 27px;}
+  .svc-review .by {flex-direction: row; align-items: center; padding-top: 18px; font-size: 15px; line-height: 24px;}
+  .svc-review .by strong {margin-bottom: 0; font-size: 16px; line-height: 25px;}
+
+  .svc-good .content-tit {font-size: 24px; line-height: 35px;}
+  .svc-good .card-list {gap: 28px; margin-top: 24px;}
+  .svc-good .card-img {height: 200px; border-radius: 24px;}
+  .svc-good .card-list h3 {margin-top: 14px; font-size: 19px; line-height: 28px;}
+  .svc-good .card-list h3 + p {margin-top: 2px; font-size: 15px; line-height: 23px;}
+  .good-vacation::before {top: 42px; width: 190px; height: 70px; margin-left: -95px; border-radius: 18px;}
+  .good-vacation div {top: 60px; gap: 12px; width: 236px; height: 80px; margin-left: -118px; padding: 0 20px; border-radius: 20px; font-size: 13px; line-height: 19px;}
+  .good-vacation .ico-check {width: 40px; height: 40px; background-size: 20px;}
+  .good-vacation strong {font-size: 16px; line-height: 23px;}
+  .good-hr ul {bottom: 46px; gap: 10px; margin-left: -95px;}
+  .good-hr li {zoom: .75;}
+  .good-law img {top: 50px; width: 100px; margin-left: -50px;}
+
+  .svc-price-banner .box {gap: 18px; min-height: 0; padding: 24px 22px; border-radius: 24px;}
+  .svc-price-banner h2 {font-size: 24px; line-height: 34px;}
+  .svc-price-banner p {margin-top: 4px; font-size: 15px; line-height: 24px;}
+  .svc-price-banner .btn-area {gap: 8px;}
+  .svc-price-banner .btn-md {height: 48px; padding: 0 22px; font-size: 16px;}
+
+  .other-list {gap: 12px; margin-top: 24px;}
+  .other-list li {flex-basis: 232px;}
+  .other-list a {height: 214px; padding: 20px; border-radius: 24px; font-size: 14px; line-height: 21px;}
+  .other-list .ico {width: 52px; height: 52px;}
+  .other-list .ico img {width: 52px;}
+  .other-list .ico.s img {width: 26px;}
+  .other-list h3 {margin: 12px 0 4px; font-size: 18px; line-height: 26px; letter-spacing: -.02em;}
+  .other-list p {margin: 0;}
+  .other-list .arrow-48 {right: 16px; bottom: 16px; width: 36px; height: 36px; background-size: 26px;}
 }

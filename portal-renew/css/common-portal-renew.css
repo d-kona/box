@@ -239,7 +239,7 @@ a:hover .arrow-48 {transform: translateX(4px);}
 .footer-terms {display: flex; font-family: 'Pretendard-Bold'; font-size: 16px;}
 .footer-terms li + li {position: relative; margin-left: 24px; padding-left: 25px; color: #fff;}
 .footer-terms li + li::before {content: ''; position: absolute; left: 0; top: 5px; width: 1px; height: 13px; background: #2A3142;}
-.footer-blog {position: absolute; right: 0; top: 47px; width: 38px; height: 38px; border: 1px solid #4A5468; border-radius: 50%; transition: background .25s, border-color .25s;}
+.footer-blog {position: absolute; right: 0; top: 47px; width: 38px; height: 38px; border: 1px solid rgba(255,255,255,.4); border-radius: 50%; transition: background .25s, border-color .25s;}
 .footer-blog::before, .footer-blog::after {content: ''; position: absolute; inset: 0; background: url(../images/ico-naver.svg) center no-repeat; transition: opacity .25s;}
 .footer-blog::after {background-image: url(../images/ico-naver-b.svg); opacity: 0;}
 @media (hover: hover) {
@@ -303,7 +303,7 @@ a:hover .arrow-48 {transform: translateX(4px);}
   .sub-page .content-tit {font-size: 36px; line-height: 50px;}
   .tab-btn {gap: 28px; overflow-x: auto; scrollbar-width: none;}
   .tab-btn::-webkit-scrollbar {display: none;}
-  .footer {padding: 100px 0 200px;}
+  .footer {padding: 100px 0 calc(13.6vw + 40px);} /* 아래쪽 : unipost 글자 높이 + 40 */
   .footer-guide {flex-direction: column;}
   .footer-menu:nth-child(n) {width: 33.33%;}
   .footer-menu dl:first-child:not(:last-child) {min-height: 0;}
@@ -337,7 +337,9 @@ a:hover .arrow-48 {transform: translateX(4px);}
   .footer-menu:nth-child(n) {width: 50%;}
   .footer-terms {flex-wrap: wrap; gap: 8px 0;}
   .footer-terms li + li {margin-left: 12px; padding-left: 13px;}
-  .footer-blog {position: relative; top: auto; display: block; margin-top: 24px;}
+  .footer {padding-top: 64px;} /* 다른 섹션 위쪽 여백과 동일 */
+  .footer-info {display: flex; flex-direction: column;}
+  .footer-blog {position: relative; top: auto; order: 1; margin-top: 24px;} /* 블로그 바로가기 : 푸터 맨 아래 왼쪽 */
   .footer-info address {margin-top: 28px;}
   .footer-info address span {display: block;}
   .footer-info address span + span {margin: 8px 0 0;}
