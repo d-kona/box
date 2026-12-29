@@ -98,7 +98,16 @@ $(function () {
   });
 
   /* 탭 : data-tab 값과 같은 .tab-group 안의 data-cont 를 보여줌 */
+  /* 옆으로 넘기는 탭·메뉴 : 선택한 항목이 가운데로 오도록 이동 */
+  function tabCenter(li, now) {
+    var box = li && li.parentNode;
+    if (!box || box.scrollWidth <= box.clientWidth) return;
+    box.scrollTo({left: li.offsetLeft - (box.clientWidth - li.offsetWidth) / 2, behavior: now || noMotion ? 'auto' : 'smooth'});
+  }
+  $('.tab-btn > .on').each(function () { tabCenter(this, true); });
+
   $('.js-tab button').on('click', function () {
+    tabCenter(this.parentNode);
     var idx = $(this).parent().index();
     var target = $(this).closest('.js-tab').data('target');
     $(this).attr('aria-selected', true).parent().addClass('on')
