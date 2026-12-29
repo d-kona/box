@@ -348,3 +348,11 @@ a:hover .arrow-48 {transform: translateX(4px);}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {animation: none !important; transition: none !important;}
 }
+
+/* 온라인 가이드 숨김 : 맨 위로 버튼만 오른쪽 아래에 표시 */
+.quick-menu.only-top {top: auto; bottom: 40px; height: 48px; padding: 0; background: none; box-shadow: none; pointer-events: none;}
+.quick-menu.only-top .quick-btn {display: none;}
+.quick-menu.only-top > .btn-top {top: 0; pointer-events: auto;}
+@media (max-width: 767px) {
+  .quick-menu.only-top {bottom: 16px; height: 40px;}
+}
