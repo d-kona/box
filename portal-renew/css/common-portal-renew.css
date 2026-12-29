@@ -55,7 +55,22 @@ picture {display: contents;}
 img {display: block; max-width: 100%; border: 0;}
 button {font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-align: left;}
 address {font-style: normal;}
-a:focus-visible, button:focus-visible {outline: 3px solid rgba(14,92,233,.45); outline-offset: 3px;}
+/* 탭·클릭 시 테두리와 눌림 배경 숨김. 키보드(Tab)로 이동할 때만 버튼·카드는 희미한 선, 탭·메뉴는 글자색으로 표시 */
+a, button {-webkit-tap-highlight-color: transparent;}
+a:focus, button:focus {outline: none;}
+:where(a:focus-visible, button:focus-visible) {border-radius: 8px;}
+html:not(.by-pointer) a:focus-visible, html:not(.by-pointer) button:focus-visible {outline: 1px solid rgba(14,92,233,.3); outline-offset: 3px;}
+html:not(.by-pointer) :is(.btn-white, .btn-glass, .btn-line-w, footer a, footer button, .price-banner a):focus-visible {outline-color: rgba(255,255,255,.4);}
+html:not(.by-pointer) .price-info .btn-white:focus-visible {outline-color: rgba(14,92,233,.3);}
+/* 카드형은 목록에서 잘리지 않게 카드 가장자리에, 사진형 카드는 사진 둘레에만 표시 */
+html:not(.by-pointer) :is(.other-list, .blog-list, .type-list, .partner-flow) a:focus-visible {outline-offset: -1px;}
+html:not(.by-pointer) .acc-q:focus-visible {outline: none;}
+html:not(.by-pointer) .acc-list li:has(.acc-q:focus-visible) {outline: 1px solid rgba(14,92,233,.3); outline-offset: -1px;}
+html:not(.by-pointer) :is(.card-list, .story-list) a:focus-visible {outline: none;}
+html:not(.by-pointer) :is(.card-list, .story-list) a:focus-visible :is(.card-img, .photo) {outline: 1px solid rgba(14,92,233,.3); outline-offset: 3px;}
+html:not(.by-pointer) .nav-link li:not(.btn-inquiry) > a:focus-visible,
+html:not(.by-pointer) :is(.nav-main, .tab-btn, .func-list, .func-chip, .svc-step) li > :is(a, button):not(.btn-more):focus-visible,
+html:not(.by-pointer) .gnb-sub a:focus-visible {outline: none; color: var(--blue);}
 .blind {position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;}
 .m-block {display: none;}
 

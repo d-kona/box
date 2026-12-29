@@ -14,6 +14,10 @@ $(function () {
   var isMobile = function () { return window.matchMedia('(max-width: 1023px)').matches; };
   var noMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* 탭·클릭으로 쓸 때는 포커스 테두리 숨김, Tab 키를 쓰면 다시 표시 */
+  document.addEventListener('pointerdown', function () { document.documentElement.classList.add('by-pointer'); }, true);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Tab') document.documentElement.classList.remove('by-pointer'); }, true);
+
   /* 헤더 : 스크롤 시 아래 선 */
   $(window).on('scroll', function () {
     $('.header').toggleClass('scroll', $(window).scrollTop() > 0);
