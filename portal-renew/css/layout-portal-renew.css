@@ -202,7 +202,7 @@ a:hover .link-more {color: var(--blue);}
 .page-top h1 {margin-top: 4px; font-family: 'Pretendard-Bold'; font-size: 64px; line-height: 84px; letter-spacing: -.02em;}
 .page-top .content-txt {margin-top: 10px;}
 .price-main .tab-btn {margin-top: 56px;}
-.price-banner {display: flex; align-items: center; min-height: 64px; margin-top: 40px; padding: 12px 28px; border-radius: 24px; background: linear-gradient(90deg, #6A4DFF 0%, #2B62FF 42%, #1488F5 74%, #12CDB4 100%); color: #fff;}
+.price-banner {display: flex; align-items: center; min-height: 64px; margin-top: 40px; padding: 12px 28px; border-radius: 24px; background: linear-gradient(160deg, #6A4DFF 0%, #2B62FF 42%, #1488F5 74%, #12CDB4 100%); color: #fff;}
 .price-banner strong {font-family: 'Pretendard-Bold'; font-size: 19px; line-height: 29px;}
 .price-banner ul {display: flex; gap: 6px; margin: 0 auto 0 12px;}
 .price-banner li {height: 33px; padding: 0 13px; border-radius: 17px; background: rgba(255,255,255,.2); font-family: 'Pretendard-SemiBold'; font-size: 15px; line-height: 33px; white-space: nowrap;}
@@ -698,7 +698,7 @@ a:hover .link-more {color: var(--blue);}
   .price-option, .price-type {padding: 64px 0;}
 
   /* 기본 요금 */
-  .price-banner {margin-top: 28px; padding: 18px 20px;}
+  .price-banner {margin-top: 28px; padding: 18px 20px; background: linear-gradient(135deg, #6A4DFF 0%, #2B62FF 42%, #1488F5 74%, #12CDB4 100%);}
   .price-banner strong {font-size: 17px; line-height: 26px;}
   .price-base {gap: 24px; min-height: 0; margin-top: 12px; padding: 24px 20px 20px; border-radius: 24px;}
   .price-info {width: 100%;}
