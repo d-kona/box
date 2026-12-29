@@ -870,3 +870,6 @@ a:hover .link-more {color: var(--blue);}
   .main-service, .main-customer, .main-partner {padding-top: 57px;}
   .main-blog {padding-top: 58px;}
 }
+
+/* 모바일 : 더 알아보기 버튼을 다른 섹션과 같이 왼쪽 정렬 */
+@media (max-width: 767px) {.main-service .btn-area {text-align: left;}}
