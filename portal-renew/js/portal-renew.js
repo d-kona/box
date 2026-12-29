@@ -133,15 +133,33 @@ $(function () {
     void $el[0].offsetWidth; /* 애니메이션 처음부터 다시 재생 */
     $el.addClass('play');
   }
+  /* 모바일·태블릿 : 각 이미지를 해당 항목의 설명 아래로 옮김 (PC는 오른쪽 한곳에 모아 둠) */
+  var svcMq = window.matchMedia('(max-width: 1023px)');
+  var $svcPhone = $('.panel-light > .svc-phone'), $svcPic = $svcPhone.children('picture');
+  function svcMode() {
+    if (svcMq.matches) {
+      $svcPic.each(function (i) {
+        $('<div class="svc-phone in-step"></div>').append(this).appendTo($('.svc-step > li').eq(i).children('.step-cont'));
+      });
+    } else {
+      $svcPhone.append($svcPic);
+      $('.svc-phone.in-step').remove();
+    }
+  }
+  svcMode();
+  if (svcMq.addEventListener) svcMq.addEventListener('change', function () { $svcPanel.removeClass('before'); svcMode(); });
   $('.svc-step button').on('click', function () {
     var li = $(this).parent();
     if (li.hasClass('on')) return;
     var time = noMotion ? 0 : 350, clear = function () { $(this).removeAttr('style'); };
+    var startTop = this.getBoundingClientRect().top;
     /* 설명이 접히고 펼쳐지는 높이도 화면 전환과 같이 부드럽게 */
     li.siblings('.on').children('.step-cont').stop(true).css('display', 'block').slideUp(time, clear);
     li.addClass('on').siblings().removeClass('on').children('button').attr('aria-expanded', false);
-    li.children('.step-cont').stop(true).removeAttr('style').hide().slideDown(time, clear);
+    var $cont = li.children('.step-cont').stop(true).removeAttr('style');
+    $cont.data('h', $cont.outerHeight()).hide().slideDown(time, clear);
     $(this).attr('aria-expanded', true);
+    if (svcMq.matches) keepTop(this, startTop, li.children('.step-cont').data('h') + 80, time);
     var $img = $('.svc-phone img').removeClass('on play').eq(li.index()).addClass('on');
     svcPlay($img);
     $svcAlarm.addClass('out');
@@ -162,7 +180,8 @@ $(function () {
       $svcPanel.removeClass('before');
       svcPlay($('.svc-phone img.on'));
       svcPlay($svcAlarm);
-    }, {threshold: .3}).observe($('.svc-phone')[0]);
+      $svcPic.find('img').attr('loading', 'eager');
+    }, {threshold: .3}).observe($('.svc-phone img.on').closest('.svc-phone')[0]);
   }
 
   /* 메인 파트너 : 영역이 화면 절반까지 올라오면 배경 반전, 다시 위로 가면 원래대로 */
@@ -201,6 +220,19 @@ $(function () {
     funcShow($(this).closest('.func-cont'), $(this).parent().index());
   });
 
+  /* 위쪽 항목이 접히면서 누른 제목이 화면 밖으로 밀려나지 않게 위치를 잡아줌
+     need : 펼친 내용의 높이. 화면 아래로 넘치면 그만큼만 위로 올림 */
+  function keepTop(el, from, need, time) {
+    var min = $('.header').outerHeight() + 24;
+    var to = Math.min(from, Math.max(min, window.innerHeight - need - 24)), t0 = performance.now();
+    (function move() {
+      var p = time ? Math.min(1, (performance.now() - t0) / time) : 1;
+      var e = (1 - Math.cos(p * Math.PI)) / 2;
+      window.scrollBy({top: el.getBoundingClientRect().top - (from + (to - from) * e), behavior: 'instant'});
+      if (performance.now() - t0 < time + 60) requestAnimationFrame(move);
+    })();
+  }
+
   /* 모바일 푸터 메뉴 : 제목만 보이고 누르면 펼쳐짐 (블로그처럼 바로 이동하는 제목은 제외) */
   var $foot = $('.footer-menu dl').filter(function () { return $(this).children('dd').length; });
   var footMq = window.matchMedia('(max-width: 767px)');
@@ -217,12 +249,14 @@ $(function () {
   if (footMq.addEventListener) footMq.addEventListener('change', footMode);
   $foot.find('dt button').on('click', function () {
     if (!footMq.matches) return;
+    var startTop = this.getBoundingClientRect().top;
     var $dl = $(this).closest('dl'), open = !$dl.hasClass('on'), t = noMotion ? 0 : 250;
     var $close = $foot.filter('.on');
     $close.removeClass('on').children('.foot-list').stop(true, true).slideUp(t).end().find('dt button').attr('aria-expanded', false);
     if (open) {
       $dl.addClass('on').children('.foot-list').stop(true, true).slideDown(t);
       $(this).attr('aria-expanded', true);
+      if ($close.length) keepTop(this, startTop, 0, t);
     }
   });
 

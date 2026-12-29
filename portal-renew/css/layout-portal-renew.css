@@ -808,3 +808,65 @@ a:hover .link-more {color: var(--blue);}
   .other-list p {margin: 0;}
   .other-list .arrow-48 {right: 16px; bottom: 16px; width: 36px; height: 36px; background-size: 26px;}
 }
+
+/* 메인 경비처리 (모바일·태블릿) : 선택한 항목의 설명 바로 아래에 이미지 */
+@media (max-width: 1023px) {
+  .panel-light > .svc-phone {display: none;}
+  .main-service .panel-light {min-height: 0;}
+  .main-service .panel-txt {padding-bottom: 0;}
+  .svc-step li.on {padding-bottom: 0;}
+  .svc-step .step-cont {margin: 0 -32px; padding: 0 32px;} /* 그림자가 잘리지 않게 패널 양끝까지 넓힘 */
+  .svc-phone.in-step {overflow: hidden; justify-items: center; width: auto; max-width: none; margin: 8px -32px 0;}
+  .svc-phone.in-step img:not(.pc) {width: 480px; aspect-ratio: 885 / 961;}
+  .svc-phone.in-step img.pc {justify-self: center; width: 90%; margin: 0; transform: none; aspect-ratio: 1236 / 900;}
+  .svc-phone.in-step img.play {animation-delay: .2s;} /* 펼쳐진 뒤 떠오름 */
+}
+@media (max-width: 767px) {
+  .svc-step .step-cont {margin: 0 -22px; padding: 0 22px;}
+  .svc-phone.in-step {margin: 4px -22px 0;}
+  .svc-phone.in-step img:not(.pc) {width: 300px;}
+  .svc-phone.in-step img.pc {width: 98%;}
+}
+
+/* 메인 상단 (모바일) : 영상 크기(높이 700px 기준)는 그대로 두고 노트북 위쪽 80px만 가림 */
+@media (max-width: 767px) {
+  .main-visual {overflow: hidden; height: 620px; background-size: auto 700px; background-position: 45% 100%;}
+  .main-visual .visual-video {top: auto; bottom: 0; height: 700px;}
+  .main-visual::before {top: -80px;}
+}
+
+/* 서브 페이지 섹션 상하 여백 통일 : PC 120 / 태블릿 80 / 모바일 64 (배경이 같은 이어지는 섹션은 절반씩) */
+.svc-good .card-list {padding-bottom: 0;}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .price-main {padding: 60px 0 80px;}
+  .svc-visual .content-area-in {padding-bottom: 40px;}
+  .svc-func {padding: 40px 0 80px;}
+  .svc-faq {padding-bottom: 56px;}
+  .svc-price-banner {padding-bottom: 80px;}
+}
+@media (max-width: 767px) {
+  .svc-visual .content-area-in {padding-top: 48px; padding-bottom: 24px;}
+}
+
+/* 서브 페이지 섹션 제목 : 줄 높이 때문에 위가 더 넓어 보이는 만큼 올려 위아래 여백을 같아 보이게 함 */
+.sub-page .content-tit {margin-top: -9px;}
+.sub-page .svc-other .content-tit {margin-top: 0;} /* 옆 버튼과 높이가 맞춰져 있음 */
+@media (min-width: 1024px) {
+  .svc-law-ready .content-area-in {margin-top: -9px;}
+  .sub-page .svc-law-ready .content-tit {margin-top: 0;} /* 오른쪽 설명과 같이 이동 */
+}
+@media (max-width: 1023px) {.sub-page .content-tit {margin-top: -8px;}}
+@media (max-width: 767px) {.sub-page .content-tit, .sub-page .svc-other .content-tit {margin-top: -7px;}}
+
+/* 메인 섹션 위쪽 여백 : 제목 줄 높이만큼 빼서 글자가 보이는 지점부터 PC 140 / 태블릿 96 / 모바일 64 (아래쪽과 동일) */
+.main-service {padding-top: 129px;}
+.main-blog {padding-top: 134px;}
+.main-customer, .main-partner {padding-top: 132px;}
+@media (max-width: 1023px) {
+  .main-service, .main-customer, .main-partner {padding-top: 88px;}
+  .main-blog {padding-top: 90px;}
+}
+@media (max-width: 767px) {
+  .main-service, .main-customer, .main-partner {padding-top: 57px;}
+  .main-blog {padding-top: 58px;}
+}
