@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="출퇴근 기록, 휴가 및 연차 촉진, 근로계약, 근로자 명부 등 필수 인사 관리 기능을 통합 제공하는 유니포스트 인사관리.">
+  <meta name="keywords" content="유니포스트, 전자결재, 전자계약, 경비지출관리, 근로계약, 근태관리, 휴가관리, 출퇴근관리, 인사관리, 세금계산서">
+  <title>인사관리 - 출퇴근·휴가·인사카드 | 유니포스트</title>
+  <link rel="shortcut icon" href="./images/favicon.ico">
+  <link rel="stylesheet" type="text/css" href="./css/common-portal-renew.css">
+  <link rel="stylesheet" type="text/css" href="./css/layout-portal-renew.css">
+  <script src="./js/jquery.min.js"></script>
+  <script src="./js/portal-renew.js"></script>
+</head>
+<body>
+<div class="wrap portal renew-26 sub-page">
+  <!-- 헤더 -->
+  <header class="header">
+    <div class="header-in">
+      <div class="logo-area">
+        <a href="index.html"><img src="./images/ico-logo.svg" alt="유니포스트"></a>
+      </div>
+      <button type="button" class="nav-open" onclick="openNav()" aria-label="메뉴 열기"><span class="line"></span><span class="line"></span><span class="line"></span></button>
+      <div id="nav-area" class="nav-area">
+        <button type="button" class="nav-close" onclick="closeNav()" aria-label="메뉴 닫기"></button>
+        <nav class="nav-set" aria-label="주 메뉴">
+          <ul class="nav-main">
+            <li class="gnb-01 on">
+              <a href="hr.html" class="hover-down">서비스</a>
+              <div class="gnb-sub gnb-type-01"><div class="gnb-sub-in">
+                <dl>
+                  <dt>스마트 근무여정</dt>
+                  <dd><a href="javascript:void(0);">경비처리</a></dd>
+                  <dd><a href="javascript:void(0);">전자결재</a></dd>
+                  <dd class="on"><a href="hr.html">인사관리</a></dd>
+                  <dd><a href="javascript:void(0);">근로계약</a></dd>
+                  <dd><a href="javascript:void(0);">커뮤니티</a></dd>
+                  <dd><a href="javascript:void(0);">연계 서비스</a></dd>
+                </dl>
+                <dl>
+                  <dt>비즈니스 협력</dt>
+                  <dd><a href="javascript:void(0);">전자계약</a></dd>
+                  <dd><a href="javascript:void(0);">세금계산서</a></dd>
+                  <dd><a href="javascript:void(0);">전자구매</a></dd>
+                </dl>
+              </div></div>
+            </li>
+            <li><a href="pricing.html">이용요금</a></li>
+            <li><a href="javascript:void(0);">블로그</a></li>
+            <li class="gnb-02">
+              <a href="javascript:void(0);" class="hover-down">리소스</a>
+              <div class="gnb-sub gnb-type-02"><div class="gnb-sub-in">
+                <dl>
+                  <dt>리소스</dt>
+                  <dd><a href="javascript:void(0);">고객사</a></dd>
+                  <dd><a href="javascript:void(0);">고객 활용사례</a></dd>
+                  <dd><a href="javascript:void(0);">소개서 다운로드</a></dd>
+                  <dd><a href="javascript:void(0);">온라인 사용자 가이드</a></dd>
+                  <dd><a href="javascript:void(0);">업데이트 소식</a></dd>
+                  <dd><a href="javascript:void(0);">파트너 제휴서비스</a></dd>
+                  <dd><a href="javascript:void(0);">전자문서 진위확인</a></dd>
+                </dl>
+              </div></div>
+            </li>
+            <li class="gnb-03">
+              <a href="javascript:void(0);" class="hover-down">SAP 솔루션 구독</a>
+              <div class="gnb-sub gnb-type-03"><div class="gnb-sub-in">
+                <dl>
+                  <dt>솔루션 구독 부문</dt>
+                  <dd><a href="javascript:void(0);">Why UNIPOST</a></dd>
+                  <dd><a href="javascript:void(0);">UniWORKS</a></dd>
+                  <dd><a href="javascript:void(0);">UniPRO</a></dd>
+                  <dd><a href="javascript:void(0);">UniFlow</a></dd>
+                  <dd><a href="javascript:void(0);">UniFirm</a></dd>
+                  <dd><a href="javascript:void(0);">UniVAT</a></dd>
+                  <dd><a href="javascript:void(0);">UniSTAMP</a></dd>
+                </dl>
+                <dl>
+                  <dt>i-SaaS 부문</dt>
+                  <dd><a href="javascript:void(0);">UniTAX</a></dd>
+                  <dd><a href="javascript:void(0);">UniWORKS INF</a></dd>
+                  <dd><a href="javascript:void(0);">UniCOLLECT</a></dd>
+                  <dd><a href="javascript:void(0);">UniCARD</a></dd>
+                  <dd><a href="javascript:void(0);">UniCLOSURE</a></dd>
+                  <dd><a href="javascript:void(0);">UniBOND</a></dd>
+                </dl>
+              </div></div>
+            </li>
+          </ul>
+          <ul class="nav-link">
+            <li><a href="javascript:void(0);">고객센터</a></li>
+            <li class="btn-join"><a href="javascript:void(0);"><span class="pc-only">로그인 / </span>회원가입</a></li>
+            <li class="btn-inquiry"><a href="javascript:void(0);">도입 문의</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <!-- // 헤더 -->
+
+  <!-- 바로가기 -->
+  <aside class="quick-menu" aria-label="바로가기">
+    <a href="javascript:void(0);" class="quick-btn btn-online-user-guide">온라인<br> 가이드</a>
+    <button type="button" class="btn-top" aria-label="맨 위로"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+  </aside>
+  <!-- // 바로가기 -->
+
+  <main class="content-area">
+    <!-- 상단 비주얼 -->
+    <section class="svc-visual">
+      <div class="content-area-in">
+        <div class="rolling-wrap">
+          <ul class="rolling">
+            <li class="on"><img src="./images/hr-visual-01.png" alt="유니포스트 인사관리 출퇴근 PC·모바일 화면"></li>
+            <li><img src="./images/hr-visual-02.png" alt="유니포스트 인사관리 휴가 PC·모바일 화면"></li>
+            <li><img src="./images/hr-visual-03.png" alt="유니포스트 인사관리 인사카드 화면"></li>
+          </ul>
+          <!-- 소식 배지 : 소식이 없는 서비스는 이 svg만 빼면 됨 -->
+          <svg class="law-badge" viewBox="0 0 192 212" role="img" aria-label="2027 연차 법제화 완벽 대비!">
+            <defs>
+              <linearGradient id="lawBadgeBg" x1=".099" y1=".056" x2=".901" y2=".944">
+                <stop offset="0" stop-color="#6A4DFF"/><stop offset=".42" stop-color="#2B62FF"/><stop offset=".74" stop-color="#1488F5"/><stop offset="1" stop-color="#12CDB4"/>
+              </linearGradient>
+            </defs>
+            <path fill="url(#lawBadgeBg)" transform="translate(2.47 3.5)" d="M74.48 5.5C87.18-1.83 99.88-1.83 112.58 5.5L168.01 37.5C180.71 44.83 187.06 55.83 187.06 70.5V134.5C187.06 149.17 180.71 160.17 168.01 167.5L112.58 199.5C99.88 206.83 87.18 206.83 74.48 199.5L19.05 167.5C6.35 160.17 0 149.17 0 134.5V70.5C0 55.83 6.35 44.83 19.05 37.5Z"/>
+            <path class="line" transform="translate(12 13.5)" d="M68.41 4.5C78.8-1.5 89.2-1.5 99.59 4.5L152.42 35C162.81 41 168 50 168 62V123C168 135 162.81 144 152.42 150L99.59 180.5C89.2 186.5 78.8 186.5 68.41 180.5L15.58 150C5.19 144 0 135 0 123V62C0 50 5.19 41 15.58 35Z"/>
+            <text x="96" y="81" font-size="34">2027</text>
+            <text x="96" y="113" font-size="19" class="mid">연차 법제화</text>
+            <text x="96" y="147.5" font-size="27">완벽 대비!</text>
+          </svg>
+        </div>
+        <div class="rolling-dot">
+          <button type="button" class="on" aria-label="출퇴근 화면 보기"></button>
+          <button type="button" aria-label="휴가 화면 보기"></button>
+          <button type="button" aria-label="인사카드 화면 보기"></button>
+        </div>
+        <div class="page-top">
+          <p class="top-t">유니포스트</p>
+          <h1>인사관리</h1>
+          <div class="txt-btm">
+            <p>유니포스트는 임직원의 스마트 근무 여정을 위한<br> 필수 기능을 제공합니다.</p>
+            <a href="javascript:void(0);" class="btn-lg btn-black"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#fff"/><path d="M9 14H19M15 18L19 14L15 10" stroke="#0E5CE9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>도입 문의</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2027 연차 법제화 -->
+    <section class="svc-law-ready">
+      <div class="content-area-in">
+        <h2 class="content-tit">2027 연차 법제화<br> 완벽 대비!</h2>
+        <div class="txt">
+          <p>출퇴근 기록, 휴가 및 연차 촉진, 근로계약, 근로자 명부 등 <strong>필수 인사 관리 기능을 통합하여<br> 제공</strong>하며, <strong>시간 단위 연차 법제화에도 대비</strong>할 수 있도록 강력한 정산 엔진을 탑재했습니다.</p>
+          <p>유니포스트 도입 시 출퇴근 기록, 휴가 및 연차 신청과 처리 등 필수 기능부터<br> <strong>2027년 시간 단위 연차 전면 도입에 대비한 정밀 정산 및 연차 차감 로직, 연차 촉진,<br> 근로자 명부 등 법규 준수까지 통합하여 처리</strong>할 수 있습니다.</p>
+          <p>지금 바로 유니포스트를 도입하여 효율적이고 안전한 인사 관리를 경험해 보세요!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 주요기능 -->
+    <section class="svc-func">
+      <div class="content-area-in">
+        <h2 class="content-tit">인사관리 주요기능</h2>
+        <ul class="tab-btn js-tab" data-target="#hrFunc, #hrLaw">
+          <li class="on"><button type="button" aria-selected="true">출퇴근</button></li>
+          <li><button type="button" aria-selected="false">휴가</button></li>
+          <li><button type="button" aria-selected="false">인사카드</button></li>
+        </ul>
+        <div id="hrFunc">
+          <!-- 출퇴근 -->
+          <div class="func-cont panel-light js-cont on">
+            <ul class="func-list">
+              <li class="on">
+                <button type="button" aria-expanded="true">다양한 출퇴근 유형 설정</button>
+                <p>우리 회사에 맞는 근무 유형을 자유롭게 설정하고 관리합니다. (고정 근무, 시차 출퇴근, 재택근무 등)</p>
+                <img src="./images/svc-tab-avs01-01.png" alt="다양한 출퇴근 유형 설정 화면" class="func-m-img" loading="lazy">
+              </li>
+              <li>
+                <button type="button" aria-expanded="false">다수 출퇴근 장소 설정</button>
+                <p>본사, 지사, 거점 오피스 등 여러 장소를 출퇴근 장소로 등록하여 관리합니다.</p>
+                <img src="./images/svc-tab-avs01-02.png" alt="다수 출퇴근 장소 설정 화면" class="func-m-img" loading="lazy">
+              </li>
+              <li>
+                <button type="button" aria-expanded="false">상황별 출퇴근 지정</button>
+                <p>부서, 직원별 상황에 맞게 출퇴근 유형을 개별적으로 설정합니다.</p>
+                <img src="./images/svc-tab-avs01-03.png" alt="상황별 출퇴근 지정 화면" class="func-m-img" loading="lazy">
+              </li>
+              <li>
+                <button type="button" aria-expanded="false">간편한 출퇴근 기록</button>
+                <p>모바일 앱 또는 PC 웹을 통해 누구나 쉽고 간편하게 출퇴근을 기록합니다.</p>
+                <img src="./images/svc-tab-avs01-04.png" alt="간편한 출퇴근 기록 화면" class="func-m-img" loading="lazy">
+              </li>
+              <li>
+                <button type="button" aria-expanded="false">출퇴근 관련 요청/승인 기능</button>
+                <p>모바일앱에서 직출, 직퇴, 재택근무 신청을 간편하게 처리 가능합니다. 자가 승인 또는 관리자 승인 방식을 선택하여 상황에 맞게 유연하게 활용할 수 있습니다.</p>
+                <img src="./images/svc-tab-avs01-05.png" alt="출퇴근 관련 요청/승인 기능 화면" class="func-m-img" loading="lazy">
+              </li>
+              <li>
+                <button type="button" aria-expanded="false">근무관리/근무리포트 조회</button>
+                <p>출퇴근 정보를 기반으로 근무 기록을 관리하고, 다양한 선택사항에 맞춰 근무 리포트를 조회 및 다운로드할 수 있습니다.</p>
+                <img src="./images/svc-tab-avs01-06.png" alt="근무관리/근무리포트 조회 화면" class="func-m-img" loading="lazy">
+              </li>
+              <li>
+                <button type="button" aria-expanded="false">GPS/IP 기반 출퇴근</button>
+                <p>출퇴근 장소의 주소와 IP를 등록하여 정확한 출퇴근 관리를 지원합니다.</p>
+                <img src="./images/svc-tab-avs01-07.png" alt="GPS/IP 기반 출퇴근 화면" class="func-m-img" loading="lazy">
+              </li>
+              <li>
+                <button type="button" aria-expanded="false">출입관리 시스템 연동</button>
+                <p>세콤, ADT캡스 등 출입관리 시스템 연동하여 더욱 효율적이고 체계적인 근태 관리를 제공합니다.</p>
+                <img src="./images/svc-tab-avs01-08.png" alt="출입관리 시스템 연동 화면" class="func-m-img" loading="lazy">
+              </li>
+            </ul>
+            <div class="func-img">
+              <img src="./images/svc-tab-avs01-01.png" alt="다양한 출퇴근 유형 설정 화면" class="on" loading="lazy">
+              <img src="./images/svc-tab-avs01-02.png" alt="다수 출퇴근 장소 설정 화면" loading="lazy">
+              <img src="./images/svc-tab-avs01-03.png" alt="상황별 출퇴근 지정 화면" loading="lazy">
+              <img src="./images/svc-tab-avs01-04.png" alt="간편한 출퇴근 기록 화면" loading="lazy">
+              <img src="./images/svc-tab-avs01-05.png" alt="출퇴근 관련 요청/승인 기능 화면" loading="lazy">
+              <img src="./images/svc-tab-avs01-06.png" alt="근무관리/근무리포트 조회 화면" loading="lazy">
+              <img src="./images/svc-tab-avs01-07.png" alt="GPS/IP 기반 출퇴근 화면" loading="lazy">
+              <img src="./images/svc-tab-avs01-08.png" alt="출입관리 시스템 연동 화면" loading="lazy">
+            </div>
+          </div>
+          <!-- 휴가 -->
+          <div class="func-cont panel-light js-cont">
+            <ul class="func-list">
+              <li class="on">
+                <button type="button" aria-expanded="true">회사에 맞는 연차 부여 기준 설정</button>
+                <p>입사일 및 회계연도 기준 등 우리 회사에 적합한 연차 부여 기준을 설정합니다.</p>
+                <img src="./images/svc-tab-avs02-01.png" alt="회사에 맞는 연차 부여 기준 설정 화면" class="func-m-img" loading="lazy">
+              </li>
+              <li>
+                <button type="button" aria-expanded="false">다양한 휴가 유형 등록</button>
+                <p>우리 회사에서 사용하는 법정 및 약정 휴가를 다양하게 등록할 수 있습니다.</p>
+                <img src="./images/svc-tab-avs02-02.png" alt="다양한 휴가 유형 등록 화면" class="func-m-img" loading="lazy">
+              </li>
+              <li>
+                <button type="button" aria-expanded="false">자유로운 휴가 사용 시간 설정</button>
+                <p>종일, 반차, 반반차, 1시간, 30분 등 휴가 유형별로 사용 시간을 설정할 수 있습니다.</p>
+                <img src="./images/svc-tab-avs02-03.png" alt="자유로운 휴가 사용 시간 설정 화면" class="func-m-img" loading="lazy">
+              </li>
+              <li>
+                <button type="button" aria-expanded="false">시간 외 근무/보상휴가 적용</button>
+                <p>전자결재와 연동된 시간외 근무 신청으로 손쉽게 승인받고, 누적된 시간 외 근무시간을 활용하여 대체휴가까지 간편하게 신청가능합니다.</p>
+                <img src="./images/svc-tab-avs02-04.png" alt="시간 외 근무/보상휴가 적용 화면" class="func-m-img" loading="lazy">
+              </li>
+              <li>
+                <button type="button" aria-expanded="false">모바일 휴가 신청</button>
+                <p>모바일 앱과 PC 웹에서 간편하게 휴가를 신청하고 총/사용/잔여 일수를 확인할 수 있습니다.</p>
+                <img src="./images/svc-tab-avs02-05.png" alt="모바일 휴가 신청 화면" class="func-m-img" loading="lazy">
+              </li>
+              <li>
+                <button type="button" aria-expanded="false">모바일 휴가 승인/휴가일정 공유</button>
+                <p>모바일 앱에서 간편하게 휴가를 승인하고 직원들의 휴가 일정을 확인할 수 있습니다.</p>
+                <img src="./images/svc-tab-avs02-06.png" alt="모바일 휴가 승인/휴가일정 공유 화면" class="func-m-img" loading="lazy">
+              </li>
+              <li>
+                <button type="button" aria-expanded="false">휴가 신청 자동 결재선 설정</button>
+                <p>휴가 유형별 자동 결재선을 설정하여 직원들이 손쉽게 휴가를 신청할 수 있습니다.</p>
+                <img src="./images/svc-tab-avs02-07.png" alt="휴가 신청 자동 결재선 설정 화면" class="func-m-img" loading="lazy">
+              </li>
+              <li>
+                <button type="button" aria-expanded="false">연차 자동 부여 및 사용 현황 자동 집계</button>
+                <p>근속 연수에 따른 연차 일수 자동 부여 및 사용 현황 자동 집계 기능을 제공합니다.</p>
+                <img src="./images/svc-tab-avs02-08.png" alt="연차 자동 부여 및 사용 현황 자동 집계 화면" class="func-m-img" loading="lazy">
+              </li>
+              <li>
+                <button type="button" aria-expanded="false">연차 촉진 알림 및 1, 2차 통보</button>
+                <p>연차 촉진 대상자가 발생하면 관리자에게 사전 알림을 제공하고, 대상자에게 통보할 수 있습니다.</p>
+                <img src="./images/svc-tab-avs02-09.png" alt="연차 촉진 알림 및 1, 2차 통보 화면" class="func-m-img" loading="lazy">
+              </li>
+              <li>
+                <button type="button" aria-expanded="false">미사용/마이너스 연차 일수 관리</button>
+                <p>미사용 잔여 연차 및 마이너스 연차 일수에 대해 다음 해 연차 부여 시 이월 및 차감 관리가 가능합니다.</p>
+                <img src="./images/svc-tab-avs02-10.png" alt="미사용/마이너스 연차 일수 관리 화면" class="func-m-img" loading="lazy">
+              </li>
+            </ul>
+            <div class="func-img">
+              <img src="./images/svc-tab-avs02-01.png" alt="회사에 맞는 연차 부여 기준 설정 화면" class="on" loading="lazy">
+              <img src="./images/svc-tab-avs02-02.png" alt="다양한 휴가 유형 등록 화면" loading="lazy">
+              <img src="./images/svc-tab-avs02-03.png" alt="자유로운 휴가 사용 시간 설정 화면" loading="lazy">
+              <img src="./images/svc-tab-avs02-04.png" alt="시간 외 근무/보상휴가 적용 화면" loading="lazy">
+              <img src="./images/svc-tab-avs02-05.png" alt="모바일 휴가 신청 화면" loading="lazy">
+              <img src="./images/svc-tab-avs02-06.png" alt="모바일 휴가 승인/휴가일정 공유 화면" loading="lazy">
+              <img src="./images/svc-tab-avs02-07.png" alt="휴가 신청 자동 결재선 설정 화면" loading="lazy">
+              <img src="./images/svc-tab-avs02-08.png" alt="연차 자동 부여 및 사용 현황 자동 집계 화면" loading="lazy">
+              <img src="./images/svc-tab-avs02-09.png" alt="연차 촉진 알림 및 1, 2차 통보 화면" loading="lazy">
+              <img src="./images/svc-tab-avs02-10.png" alt="미사용/마이너스 연차 일수 관리 화면" loading="lazy">
+            </div>
+          </div>
+          <!-- 인사카드 -->
+          <div class="func-cont panel-light js-cont">
+            <ul class="func-list">
+              <li class="on">
+                <button type="button" aria-expanded="true">인사기록카드</button>
+                <p>구성원의 인적사항부터 업무경력, 자격 등 다양한 정보를 쉽고 체계적으로 관리할 수 있습니다. 이메일로 구성원에 직접 정보입력 요청이 가능합니다.</p>
+                <img src="./images/svc-tab-avs03-01.png" alt="인사기록카드 화면" class="func-m-img" loading="lazy">
+              </li>
+              <li>
+                <button type="button" aria-expanded="false">근로자명부/근로기준법(제41조) 준수</button>
+                <p>근로기준법 제 41조 에 따라 근로자 명부는 해고, 퇴직, 사망한 날로부터 3년간 의무적으로 보관해야 합니다.</p>
+                <img src="./images/svc-tab-avs03-02.png" alt="근로자명부/근로기준법(제41조) 준수 화면" class="func-m-img" loading="lazy">
+              </li>
+              <li>
+                <button type="button" aria-expanded="false">인사정보 인사이트 제공</button>
+                <p>데이터 시각화 기능을 통해 인사 관련 다양한 인사이트를 제공합니다.</p>
+                <img src="./images/svc-tab-avs03-03.png" alt="인사정보 인사이트 제공 화면" class="func-m-img" loading="lazy">
+              </li>
+              <li>
+                <button type="button" aria-expanded="false">개인정보 접근 권한 강화</button>
+                <p>개인정보의 안정성을 확보하기 위해 권한별 접근 통제 기능을 통해 접근을 통제하고 보안을 강화하여 정보를 안전하게 관리합니다.</p>
+                <img src="./images/svc-tab-avs03-04.png" alt="개인정보 접근 권한 강화 화면" class="func-m-img" loading="lazy">
+              </li>
+            </ul>
+            <div class="func-img">
+              <img src="./images/svc-tab-avs03-01.png" alt="인사기록카드 화면" class="on" loading="lazy">
+              <img src="./images/svc-tab-avs03-02.png" alt="근로자명부/근로기준법(제41조) 준수 화면" loading="lazy">
+              <img src="./images/svc-tab-avs03-03.png" alt="인사정보 인사이트 제공 화면" loading="lazy">
+              <img src="./images/svc-tab-avs03-04.png" alt="개인정보 접근 권한 강화 화면" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 서비스 유관 법/제도 : 주요기능 탭에 따라 내용 변경 -->
+    <section class="svc-law side-tit-area sec-gray">
+      <div class="content-area-in">
+        <div class="side-tit">
+          <h2 class="content-tit">서비스 유관<br> 법/제도</h2>
+          <p class="content-txt">유니포스트 인사관리<br> 시스템은 근로기준법을<br> 준수합니다.</p>
+        </div>
+        <div class="side-cont" id="hrLaw">
+          <!-- 출퇴근 -->
+          <div class="law-cont js-cont on">
+            <p class="law-sum">1일의 근로시간은 휴게시간을 제외하고 8시간을 초과할 수 없다.<br> 1주간의 근로시간은 휴게시간을 제외하고 40시간을 초과할 수 없다.</p>
+            <ul class="acc-list">
+            <li class="on">
+              <button type="button" class="acc-q" aria-expanded="true">제50조(근로시간)</button>
+              <div class="acc-a"><p class="law-top"><strong>근로기준법 · 제4장 근로시간과 휴식</strong>[시행 2025. 2. 23.] [법률 제20520호, 2024. 10. 22., 일부개정]</p><p>① <b>1주 간의 근로시간은 휴게시간을 제외하고 40시간을 초과할 수 없다.</b></p><p>② <b>1일의 근로시간은 휴게시간을 제외하고 8시간을 초과할 수 없다.</b></p><p>③ <b class="k">제1항 및 제2항에 따라 근로시간을 산정하는 경우 작업을 위하여 근로자가 사용자의 지휘·감독 아래에 있는 대기시간 등은 근로시간으로 본다.</b> &lt;신설 2012. 2. 1., 2020. 5. 26.&gt;</p></div>
+            </li>
+            <li>
+              <button type="button" class="acc-q" aria-expanded="false">제51조(3개월 이내의 탄력적 근로시간제)</button>
+              <div class="acc-a"><p>① 사용자는 취업규칙(취업규칙에 준하는 것을 포함한다)에서 정하는 바에 따라 2주 이내의 일정한 단위기간을 평균하여 1주 간의 (...)</p></div>
+            </li>
+            <li>
+              <button type="button" class="acc-q" aria-expanded="false">제52조(선택적 근로시간제)</button>
+              <div class="acc-a"><p>① 사용자는 취업규칙(취업규칙에 준하는 것을 포함한다)에 따라 업무의 시작 및 종료 시각을 근로자의 결정에 맡기기로 한 근로자에 대하여 근로자대표와의 서면 합의에 따라 다음 각 호의 사항을 정하면 1개월(신상품 또는 신기술의 연구개발 업무의 경우에는 3개월로 한다) 이내의 정산기간을 평균하여 1주간의 근로시간이 제50조제1항의 근로시간을 초과하지 아니하는 범위에서 1주 간에 제50조제1항의 근로시간을, 1일에 제50조제2항의 근로시간을 초과하여 근로하게 할 수 있다. &lt;개정 2021. 1. 5.&gt; (...)</p></div>
+            </li>
+            <li>
+              <button type="button" class="acc-q" aria-expanded="false">제58조(근로시간 계산의 특례)</button>
+              <div class="acc-a"><p>① <b>근로자가 출장이나 그 밖의 사유로 근로시간의 전부 또는 일부를 사업장 밖에서 근로하여 근로시간을 산정하기 어려운 경우에는 소정근로시간을 근로한 것으로 본다.</b> 다만, 그 업무를 수행하기 위하여 통상적으로 소정근로시간을 초과하여 근로할 필요가 있는 경우에는 그 업무 (...)</p></div>
+            </li>
+            </ul>
+          </div>
+          <!-- 휴가 -->
+          <div class="law-cont js-cont">
+            <p class="law-sum">사용자는 근로자 대표와의 서면 합의에 따라 연장근로·야간근로 및 휴일근로 등에 대하여<br> 임금을 지급하는 것을 갈음하여 휴가를 줄 수 있다.</p>
+            <ul class="acc-list">
+            <li class="on">
+              <button type="button" class="acc-q" aria-expanded="true">제56조(연장·야간 및 휴일 근로)</button>
+              <div class="acc-a"><p class="law-top"><strong>근로기준법</strong>[시행 2025. 2. 23.] [법률 제20520호, 2024. 10. 22., 일부개정]</p><p>① 사용자는 연장근로(제53조·제59조 및 제69조 단서에 따라 연장된 시간의 근로를 말한다)에 대하여는 통상임금의 100분의 50 이상을 가산하여 근로자에게 지급하여야 한다. &lt;개정 2018. 3. 20.&gt;</p><p>② 제1항에도 불구하고 사용자는 휴일근로에 대하여는 다음 각 호의 기준에 따른 금액 이상을 가산하여 근로자에게 지급하여야 한다.</p><p>1. 8시간 이내의 휴일근로: 통상임금의 100분의 50<br> 2. 8시간을 초과한 휴일근로: 통상임금의 100분의 100 (...)</p></div>
+            </li>
+            <li>
+              <button type="button" class="acc-q" aria-expanded="false">제57조(보상 휴가제)</button>
+              <div class="acc-a"><p>사용자는 근로자대표와의 서면 합의에 따라 제51조의3, 제52조제2항제2호 및 제56조에 따른 <b>연장근로·야간근로 및 휴일근로 등에 대하여 임금을 지급하는 것을 갈음하여 휴가를 줄 수 있다.</b></p></div>
+            </li>
+            <li>
+              <button type="button" class="acc-q" aria-expanded="false">제58조(근로시간 계산의 특례)</button>
+              <div class="acc-a"><p>① 사용자가 제60조제1항·제2항 및 제4항에 따른 유급휴가의 (...)</p><p><b class="k">1. 최초 1년의 근로기간이 끝나기 3개월 전을 기준으로 10일 이내에 사용자가 근로자별로 사용하지 아니한 휴가 일수를 알려주고, 근로자가 그 사용 시기를 정하여 사용자에게 통보하도록 서면으로 촉구할 것.</b> 다만, 사용자가 서면 촉구한 후 발생한 휴가에 대해서는 최초 1년의 근로기간이 끝나기 1개월 전을 기준으로 5일 이내에 촉구하여야 한다.</p></div>
+            </li>
+            <li>
+              <button type="button" class="acc-q" aria-expanded="false">제58조(근로시간 계산의 특례)</button>
+              <div class="acc-a"><p><b class="k">2. 제1호에 따른 촉구에도 불구하고 근로자가 촉구를 받은 때부터 10일 이내에 사용하지 아니한 휴가의 전부 또는 일부의 사용 시기를 정하여 사용자에게 통보하지 아니하면 최초 1년의 근로기간이 끝나기 1개월 전까지 사용자가 사용하지 아니한 휴가의 사용 시기를 정하여 근로자에게 서면으로 통보할 것.</b> 다만, 제1호 단서에 따라 촉구한 휴가에 대해서는 최초 1년의 근로기간이 끝나기 10일 전까지 서면으로 통보하여야 한다.</p></div>
+            </li>
+            </ul>
+          </div>
+          <!-- 인사카드 -->
+          <div class="law-cont js-cont">
+            <p class="law-sum">사용자는 각 사업장별로 근로자 명부를 작성하고 근로자의 성명, 생년월일, 이력,<br> 그 밖에 대통령령으로 정하는 사항을 적어야 한다.<br> 제1항에 따라 근로자 명부에 적을 사항이 변경된 경우에는 지체 없이 정정하여야 한다.</p>
+            <ul class="acc-list">
+            <li class="on">
+              <button type="button" class="acc-q" aria-expanded="true">제41조(근로자의 명부)</button>
+              <div class="acc-a"><p class="law-top"><strong>근로기준법</strong>[시행 2025. 2. 23.] [법률 제20520호, 2024. 10. 22., 일부개정]</p><p>① <b>사용자는 각 사업장별로 근로자 명부를 작성하고 근로자의 성명, 생년월일, 이력, 그 밖에 대통령령으로 정하는 사항을 적어야 한다.</b> 다만, 대통령령으로 정하는 일용근로자에 대해서는 근로자 명부를 작성하지 아니할 수 있다. &lt;개정 2021. 1. 5.&gt;</p><p>② <b>제1항에 따라 근로자 명부에 적을 사항이 변경된 경우에는 지체 없이 정정하여야 한다.</b></p></div>
+            </li>
+            <li>
+              <button type="button" class="acc-q" aria-expanded="false">제42조 (계약 서류의 보존)</button>
+              <div class="acc-a"><p>사용자는 근로자 명부와 대통령령으로 정하는 근로계약에 관한 중요한 서류를 3년간 보존하여야 한다.</p></div>
+            </li>
+            <li>
+              <button type="button" class="acc-q" aria-expanded="false">제20조(근로자 명부의 기재사항)</button>
+              <div class="acc-a"><p class="law-top"><strong>근로기준법 시행령</strong>[시행 2025. 2. 23.] [대통령령 제35276호, 2025. 2. 18., 일부개정]</p><p>① 법 제41조제1항에 따른 근로자 명부에는 고용노동부령으로 정하는 바에 따라 다음 각 호의 사항을 적어야 한다. &lt;개정 2010. 7. 12.&gt;</p><p>1. 성명<br> 2. 성(性)별<br> 3. 생년월일<br> 4. 주소<br> 5. 이력(履歷)<br> 6. 종사하는 업무의 종류<br> 7. 고용 또는 고용갱신 연월일, 계약기간을 정한 경우에는 그 기간, 그 밖의 고용에 관한 사항 (...)</p></div>
+            </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 고객 활용사례 -->
+    <section class="svc-review">
+      <div class="content-area-in">
+        <p class="logo"><img src="./images/logo-bnf.png" alt="비엔에프로지스틱스" loading="lazy"></p>
+        <div class="txt">
+          <blockquote>“개별 직원들도 쉽고 편리하게 연차를 올리고, 승인받을 수 있다는 점이 첫 번째인 것 같습니다.<br> 저희 회사 직원분들 평균 연령이 높은 편인데도 불구하고, 모바일로 잘 사용하고 계십니다.<br> 또한 대체휴일(시간외근무)도 연차와 동일하게 사용할 수 있다는 점입니다.<br> 저희는 업무 특성상 휴일 근무가 많은 회사인데, 수기로 관리할 때는 이 부분이 명확하게 관리가 되질<br> 않았었습니다. 그래서인지 저는 특히 이 대체근무 관리할 수 있는 부분이 편리하게 느껴졌습니다.”</blockquote>
+          <div class="by">
+            <p><strong>By 비엔에프로지스틱스</strong>오경아 이사님</p>
+            <a href="javascript:void(0);" class="btn-more"><span>자세히 보기</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 서비스 강점 -->
+    <section class="svc-good sec-gray">
+      <div class="content-area-in">
+        <h2 class="content-tit">임직원의 효율적 근무 여정 지원부터<br class="pc-br"> 정확하고 간편한 인사관리 정보 축적까지 스마트하고 손쉽게</h2>
+        <p class="content-txt">유니포스트는 효율적인 인사관리를 위한 필수 기능을 통합 제공하는 서비스입니다.</p>
+        <ul class="card-list">
+          <li>
+            <div class="card-img sky good-vacation" aria-hidden="true"><div><i class="ico-check"></i><p><strong>휴가 신청</strong>승인 완료</p></div></div>
+            <h3>직원 만족도 향상</h3>
+            <p>쉽고 편리한 휴가신청 환경을 제공하고<br> 기록/신청 승인 건에 대한 조회 기능 제공으로<br> 투명한 인사관리 시스템 제공</p>
+          </li>
+          <li>
+            <div class="card-img navy good-hr" aria-hidden="true"><ul><li style="height: 54px"></li><li style="height: 82px"></li><li style="height: 70px"></li><li style="height: 108px"></li><li style="height: 146px"></li></ul></div>
+            <h3>HR 의사결정 능력 향상</h3>
+            <p>반복적인 수작업 최소화, 자동화 시스템으로<br> 오류 발생 가능성 감소, 인사 데이터 기반으로<br> 의사결정 능력 향상 및 인력 관리 업무 효율성 증대</p>
+          </li>
+          <li>
+            <div class="card-img blue good-law" aria-hidden="true"><img src="./images/ico-shield.svg" alt="" loading="lazy"></div>
+            <h3>법적 안정성 확보</h3>
+            <p>근로기준법에 따른 휴가 관리 기준을 준수<br> 법적 문제 발생 위험을 최소화</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="svc-faq side-tit-area">
+      <div class="content-area-in">
+        <div class="side-tit">
+          <h2 class="content-tit">FAQ</h2>
+          <p class="content-txt">유니포스트 인사관리<br> 서비스에 대한<br> 자주 묻는 질문</p>
+        </div>
+        <div class="side-cont">
+          <ul class="acc-list gray">
+            <li class="on">
+              <button type="button" class="acc-q" aria-expanded="true">유니포스트 인사관리가 제공하는 주요 기능은 무엇인가요?</button>
+              <div class="acc-a">유니포스트는 구성원들의 스마트한 근무 여정을 지원하기 위해<br> · 출퇴근 기록 및 근로인정 실적조회<br> · 연차, 약정, 보상, 복지 등 다양한 유형의 휴가 신청<br> · 연장근무 및 휴일근무 지원을 위한 시간외근무 신청/보고 및 승인관리 기능을 제공합니다.<br> 또한 직원의 기본 정보와 경력, 자격증 정보를 관리할 수 있는<br> · 인사카드와 근로자 명부<br> · 연차사용촉진관리 기능 등을 통합제공하여 HR 담당자의 효율적인 인사 관리를 지원합니다.</div>
+            </li>
+            <li>
+              <button type="button" class="acc-q" aria-expanded="false">회사에서 제공되는 다양한 유형의 휴가를 개수 제한 없이 추가하여 이용할 수 있나요?</button>
+              <div class="acc-a">유니포스트 인사관리의 휴가 서비스는 법정휴가인 연차휴가부터 회사별 재량에 따르는 약정휴가(경조사 휴가 포함)와<br> 관리자 부여방식으로 제공되는 복지휴가(리프레쉬 휴가) 등 다양한 유형/방식의 휴가운영이 가능하며,<br> 휴가 유형의 개수 제한 없이 추가하여 이용할 수 있습니다.</div>
+            </li>
+            <li>
+              <button type="button" class="acc-q" aria-expanded="false">한 회사에서 여러 가지 출퇴근 방식을 등록하고 적용할 수 있나요?</button>
+              <div class="acc-a">유니포스트는 GPS, IP, 무인증 등 다양한 인증 방식을 기반으로 여러 개의 출퇴근 장소(근무지)를 등록하여<br> 고정근무, 자율출퇴근, 시차출퇴근, 스케줄근무 등 다양한 근무 방식을 지원합니다.<br> 또한 캡스와 세콤 등의 출퇴근 기기와 연동하여 출퇴근 기록을 관리할 수도 있습니다.</div>
+            </li>
+            <li>
+              <button type="button" class="acc-q" aria-expanded="false">출퇴근 기기와 유니포스트를 함께 이용하고 싶습니다.</button>
+              <div class="acc-a">현재 유니포스트에서 지원하는 출퇴근 기록 기기는 ADT 캡스와 에스원 세콤입니다.<br> (단, 세콤 클라우드는 연동이 불가능합니다.)</div>
+            </li>
+            <li>
+              <button type="button" class="acc-q" aria-expanded="false"><span class="long">외근 일정이 많은 회사입니다. 외근자들이 설정된 장소 외 다른 장소에서 출퇴근하는 것도 확인할 수 있나요?</span></button>
+              <div class="acc-a">출퇴근/근무 요청 기능 중 '외근' 기능을 사용하면 외근 계획 및 기록 기능을 사용할 수 있습니다.</div>
+            </li>
+            <li>
+              <button type="button" class="acc-q" aria-expanded="false">시간외 근무(야간연장근무/ 휴일 근무)관리도 가능한가요?</button>
+              <div class="acc-a">시간외근무의 경우 근로자가 사전신청 또는 사후보고 결재를 올려 승인을 받을 수 있으며,<br> 보상휴가 부여를 설정하게 되면 해당 근무에 대해 자동으로 보상 휴가 부여가 가능합니다.</div>
+            </li>
+            <li>
+              <button type="button" class="acc-q" aria-expanded="false">사용자가 퇴사해도 휴가 사용 기록 조회가 가능한가요?</button>
+              <div class="acc-a">휴가신청관리에서 직원상태의 검색 조건을 '전체' 혹은 '퇴사자'로 해주시면<br> 모든 휴가신청/사용기록 조회할 수 있습니다.</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="content-area-in">
+        <div class="update-notice">
+          <strong>업데이트 공지</strong>
+          <ul>
+            <li class="on"><a href="javascript:void(0);"><em>휴가,출퇴근</em>[2025년 02월] 유니포스트 인사관리 서비스 업데이트 안내 | UD_250219</a></li>
+            <li><a href="javascript:void(0);"><em>출퇴근</em>[2025년 03월] 유니포스트 인사관리 서비스 업데이트 안내 | UD_250319</a></li>
+            <li><a href="javascript:void(0);"><em>휴가,출퇴근</em>[2025년 09월] 유니포스트 인사관리 서비스 업데이트 안내 | UD_250924</a></li>
+            <li><a href="javascript:void(0);"><em>출퇴근</em>[2025년 12월] 유니포스트 인사관리 서비스 업데이트 안내 | UD_251211</a></li>
+            <li><a href="javascript:void(0);"><em>출퇴근</em>[2026년 02월] 유니포스트 인사관리 서비스 업데이트 안내 | UD_260226</a></li>
+            <li><a href="javascript:void(0);"><em>출퇴근</em>[2026년 07월] 유니포스트 인사관리 서비스 업데이트 안내 | UD_260728</a></li>
+            <li><a href="javascript:void(0);"><em>출퇴근</em>[2026년 10월] 유니포스트 인사관리 서비스 업데이트 안내 | UD_261020</a></li>
+            <li><a href="javascript:void(0);"><em>출퇴근</em>[2026년 12월] 유니포스트 인사관리 서비스 업데이트 안내 | UD_261215</a></li>
+          </ul>
+          <span class="page" aria-live="polite">1 / 8</span>
+          <button type="button" class="btn-prev" aria-label="이전 공지"></button>
+          <button type="button" class="btn-next" aria-label="다음 공지"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 이용요금 안내 -->
+    <section class="svc-price-banner">
+      <div class="content-area-in">
+        <div class="box">
+          <div>
+            <h2>이용요금</h2>
+            <p>유니포스트 서비스 이용 시 월 이용 요금을 확인하세요.</p>
+          </div>
+          <div class="btn-area">
+            <a href="javascript:void(0);" class="btn-md btn-white">도입 문의</a>
+            <a href="pricing.html" class="btn-md btn-line-w">이용 요금 확인</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 다른 서비스 -->
+    <section class="svc-other sec-gray">
+      <div class="content-area-in">
+        <div class="tit-row">
+          <h2 class="content-tit">유니포스트와 함께하는 스마트한 근무여정</h2>
+          <div class="btn-area">
+            <button type="button" class="btn-prev" aria-label="이전 서비스"></button>
+            <button type="button" class="btn-next" aria-label="다음 서비스"></button>
+          </div>
+        </div>
+      </div>
+      <ul class="other-list">
+        <li><a href="javascript:void(0);"><span class="ico"><img src="./images/svc-overview.svg" alt=""></span><h3>유니포스트 서비스개요</h3><p>임직원 근무여정 및<br> 비즈니스 협력 지원 서비스</p><span class="arrow-48"></span></a></li>
+        <li><a href="javascript:void(0);"><span class="ico"><img src="./images/svc-pes.svg" alt=""></span><h3>경비처리</h3><p>법인카드, 개인카드,<br> 매입세금계산서, 현금영수증</p><span class="arrow-48"></span></a></li>
+        <li><a href="hr.html"><span class="ico"><img src="./images/svc-avs.svg" alt=""></span><h3>인사관리</h3><p>출퇴근 기록, 휴가관리, 연차촉진,<br> 인사카드, 제증명</p><span class="arrow-48"></span></a></li>
+        <li><a href="javascript:void(0);"><span class="ico"><img src="./images/svc-lc.svg" alt=""></span><h3>근로계약</h3><p>연봉계약, 정보보호서약, 근로계약 등<br> 근로자 대상 서명계약</p><span class="arrow-48"></span></a></li>
+        <li><a href="javascript:void(0);"><span class="ico"><img src="./images/svc-approval.svg" alt=""></span><h3>전자결재</h3><p>기안/품의, 인감날인, 법인 제증명,<br> 스마트결재 차량운행일지</p><span class="arrow-48"></span></a></li>
+        <li><a href="javascript:void(0);"><span class="ico s"><img src="./images/svc-econ.svg" alt=""></span><h3>전자계약</h3><p>표준/비표준 계약<br> (간편서명, 인증서)</p><span class="arrow-48"></span></a></li>
+        <li><a href="javascript:void(0);"><span class="ico s"><img src="./images/svc-etax.svg" alt=""></span><h3>세금계산서</h3><p>매출/매입<br> (정발행, 역발행)</p><span class="arrow-48"></span></a></li>
+        <li><a href="javascript:void(0);"><span class="ico s"><img src="./images/svc-community.svg" alt=""></span><h3>커뮤니티</h3><p>게시판, 자료실, 공지사항,<br> 자원예약</p><span class="arrow-48"></span></a></li>
+        <li><a href="javascript:void(0);"><span class="ico s"><img src="./images/svc-link.svg" alt=""></span><h3>연계 서비스</h3><p>메일, 업무용 메신저</p><span class="arrow-48"></span></a></li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- 푸터 -->
+  <footer class="footer">
+    <p class="footer-word" aria-hidden="true">unipost</p>
+    <div class="content-area-in">
+      <div class="footer-guide">
+        <div>
+          <h2>오늘부터 업무가 가벼워집니다</h2>
+          <p>필요한 기능과 도입 방법을 안내해 드립니다.</p>
+        </div>
+        <div class="footer-btn">
+          <a href="javascript:void(0);" class="btn-lg btn-white">도입 문의</a>
+          <a href="javascript:void(0);" class="btn-lg btn-line-w">서비스 소개서<i class="ico-download"></i></a>
+        </div>
+      </div>
+      <div class="menu-area">
+        <div class="footer-menu">
+          <dl>
+            <dt>회사소개</dt>
+            <dd><a href="javascript:void(0);">회사개요</a></dd>
+            <dd><a href="javascript:void(0);">회사연혁</a></dd>
+            <dd><a href="javascript:void(0);">CEO 메시지</a></dd>
+            <dd><a href="javascript:void(0);">MISSION</a></dd>
+            <dd><a href="javascript:void(0);">회사위치</a></dd>
+          </dl>
+        </div>
+        <div class="footer-menu">
+          <dl>
+            <dt>UNIPOST 서비스</dt>
+            <dd><a href="javascript:void(0);">개요</a></dd>
+            <dd><a href="javascript:void(0);">경비처리</a></dd>
+            <dd><a href="hr.html">인사관리</a></dd>
+            <dd><a href="javascript:void(0);">근로계약</a></dd>
+            <dd><a href="javascript:void(0);">전자결재</a></dd>
+            <dd><a href="javascript:void(0);">전자계약</a></dd>
+            <dd><a href="javascript:void(0);">세금계산서</a></dd>
+            <dd><a href="javascript:void(0);">커뮤니티</a></dd>
+            <dd><a href="javascript:void(0);">연계 서비스</a></dd>
+          </dl>
+        </div>
+        <div class="footer-menu">
+          <dl>
+            <dt>요금안내</dt>
+            <dd><a href="pricing.html">경비처리</a></dd>
+            <dd><a href="javascript:void(0);">인사관리</a></dd>
+            <dd><a href="javascript:void(0);">근로계약</a></dd>
+            <dd><a href="javascript:void(0);">전자결재</a></dd>
+            <dd><a href="javascript:void(0);">전자계약</a></dd>
+            <dd><a href="javascript:void(0);">세금계산서</a></dd>
+            <dd><a href="javascript:void(0);">연계 서비스</a></dd>
+          </dl>
+        </div>
+        <div class="footer-menu">
+          <dl>
+            <dt>리소스/고객사례</dt>
+            <dd><a href="javascript:void(0);">고객사</a></dd>
+            <dd><a href="javascript:void(0);">고객활용사례</a></dd>
+            <dd class="down"><a href="javascript:void(0);">서비스 소개서</a></dd>
+            <dd><a href="javascript:void(0);">업데이트 소식</a></dd>
+            <dd><a href="javascript:void(0);">파트너 제휴서비스 소개</a></dd>
+            <dd class="under"><a href="javascript:void(0);">전자문서 진위확인</a></dd>
+          </dl>
+        </div>
+        <div class="footer-menu">
+          <dl>
+            <dt>SAP솔루션 구독</dt>
+            <dd><a href="javascript:void(0);">Why UNIPOST</a></dd>
+            <dd><a href="javascript:void(0);">솔루션 구독 부문</a></dd>
+            <dd><a href="javascript:void(0);">i-SaaS 부문</a></dd>
+          </dl>
+          <dl>
+            <dt><a href="javascript:void(0);">블로그</a></dt>
+          </dl>
+        </div>
+        <div class="footer-menu">
+          <dl>
+            <dt>고객센터</dt>
+            <dd><a href="javascript:void(0);">고객센터 홈</a></dd>
+            <dd><a href="javascript:void(0);">공지사항</a></dd>
+            <dd><a href="javascript:void(0);">자주 묻는 질문</a></dd>
+            <dd><a href="javascript:void(0);">서비스 이용문의</a></dd>
+            <dd><a href="javascript:void(0);">1:1 문의</a></dd>
+          </dl>
+          <dl>
+            <dt>문의</dt>
+            <dd><a href="javascript:void(0);">도입 문의</a></dd>
+            <dd class="under"><a href="javascript:void(0);">제휴/광고 문의</a></dd>
+          </dl>
+        </div>
+        <div class="footer-tel">
+          <h3>상담전화</h3>
+          <ul>
+            <li><span aria-label="전화">T</span><a href="tel:1688-4628">1688 - 4628</a></li>
+            <li><span aria-label="팩스">F</span>02-863-5572</li>
+          </ul>
+          <p>평일 09:00 ~ 18:00<br> 점심 12:00 ~ 13:00<br> (주말/공휴일 휴무)</p>
+        </div>
+      </div>
+      <div class="footer-info">
+        <ul class="footer-terms">
+          <li><a href="javascript:void(0);">이용약관</a></li>
+          <li><a href="javascript:void(0);">개인정보처리방침</a></li>
+          <li><a href="javascript:void(0);">위치기반서비스이용약관</a></li>
+        </ul>
+        <a href="javascript:void(0);" class="footer-blog"><span class="blind">네이버 블로그</span></a>
+        <address>
+          <strong>주식회사 유니포스트</strong>
+          <p><span>주소 : 서울시 강남구 강남대로 574, 5층 (전기공사공제조합회관) (우)06043</span><span>대표 : 김계원</span></p>
+          <p><span>사업자등록번호 : 104-86-21562</span><span>통신판매번호 : 2020-서울강남-00515</span></p>
+          <p>Copyright © UNIPOST. All rights reserved.</p>
+        </address>
+      </div>
+    </div>
+  </footer>
+  <!-- // 푸터 -->
+</div>
+</body>
+</html>
